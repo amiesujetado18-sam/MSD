@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4PsTrack | DSWD Beneficiary Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<section id="loginPage" class="login-page">
+    <div class="login-top">
+        <div class="dswd-logo">
+            <span>▮▮</span>
+            <div><b>DSWD</b><small>DEPARTMENT OF SOCIAL WELFARE & DEVELOPMENT</small></div>
+        </div>
+        <div>Republic of the Philippines <small>4Ps Information Portal</small></div>
+        <div class="authorized">🛡 Authorized Personnel Access Only</div>
+    </div>
+
+    <div class="login-card">
+        <div class="login-left">
+            <div class="program-icon">♟</div>
+            <h2>4Ps Track</h2>
+            <small>DSWD PHILIPPINES</small>
+
+            <div class="region-label">Region X • Bukidnon Provincial Cluster</div>
+
+            <h1>Pantawid Pamilyang<br>Pilipino Beneficiary Portal</h1>
+            <p>Official Municipal Link & Field Officer operations suite for beneficiary profiling, school attendance CVS synchronization, and conditional cash grant disbursement audits.</p>
+
+            <div class="login-features">
+                <p>✓ Integrated with DepEd LIS & DOH records</p>
+                <p>✓ LandBank EMV Cash Card Batch Synchronization</p>
+                <p>✓ Compliant with RA 11310 (4Ps Institutional Act)</p>
+            </div>
+        </div>
+
+        <div class="login-right">
+            <h2>Staff Sign In</h2>
+            <p class="muted">Enter your DSWD government employee credentials to access your operations terminal.</p>
+
+            <div class="notice">
+                <span>ⓘ</span>
+                <div><b>Manolo Fortich Operations Hub:</b><br>
+                Cycle 6 CVS Validation is underway. Ensure multi-factor authentication token is active.</div>
+            </div>
+
+            <form id="loginForm">
+                <label>GOVERNMENT EMAIL OR STAFF ID</label>
+                <input type="text" id="loginEmail" placeholder="Enter staff email" required>
+
+                <div class="password-label">
+                    <label>PASSWORD</label>
+                    <a href="#" id="forgotPassword">Forgot password?</a>
+                </div>
+                <input type="password" id="loginPassword" placeholder="Enter password" required>
+
+                <label>ASSIGNED FIELD STATION / JURISDICTION</label>
+                <select id="fieldStation">
+                    <option>Manolo Fortich Municipal Operations Office</option>
+                    <option>Tankulan Barangay Operations Office</option>
+                    <option>Alae Field Station</option>
+                    <option>Damilag Field Station</option>
+                </select>
+
+                <label class="remember">
+                    <input type="checkbox" checked> Keep me logged in
+                </label>
+
+                <button type="submit" class="login-button">Login →</button>
+            </form>
+
+            <div class="login-help">
+                OR AUTHENTICATE USING
+                <p>Having trouble signing in? Contact your system administrator.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2026 Pantawid Pamilyang Pilipino Program (4Ps) • Department of Social Welfare and Development</footer>
+</section>
+
+<!-- MAIN APPLICATION -->
+<div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">♟</div>
+            <h2>4Ps Track</h2>
+            <small>DSWD</small>
+        </div>
+
+        <nav>
+            <button class="nav-btn active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+            <button class="nav-btn" data-page="beneficiaries">♙ <span>Beneficiaries</span></button>
+            <button class="nav-btn" data-page="households">⌂ <span>Households</span></button>
+            <button class="nav-btn" data-page="monitoring">◷ <span>Monitoring</span></button>
+            <button class="nav-btn" data-page="reports">▤ <span>Reports</span></button>
+        </nav>
+
+        <div class="sidebar-user">
+            <div class="avatar">A</div>
+            <div><b>Amie S.</b><small>4Ps Municipal Link</small></div>
+        </div>
+        <button class="logout" id="logoutButton">⇥ Logout</button>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <b>Pantawid Pamilyang Pilipino Program (4Ps)</b>
+                <small>Beneficiary Profiling, Monitoring, and Household Record Management System</small>
+            </div>
+            <div class="topbar-right">
+                <span>🇵🇭 DSWD</span>
+                <span>▣ November 29, 2026</span>
+                <span>♧ 2</span>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="page active">
+                <div class="page-heading">
+                    <div><h1>⌂ Dashboard</h1>
+                    <p>Overview of 4Ps Beneficiary Records and Monitoring Status</p></div>
+                    <div class="search-area">
+                        <input id="dashboardSearch" placeholder="Search beneficiary...">
+                        <button class="primary" id="dashboardSearchButton">Search</button>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <article class="stat purple"><div class="stat-icon">♟</div><div><h2>3,248</h2><small>Registered Households</small></div><b>+2%</b></article>
+                    <article class="stat green"><div class="stat-icon">✓</div><div><h2>2,976</h2><small>Compliant Households</small></div><b>+1%</b></article>
+                    <article class="stat orange"><div class="stat-icon">⚠</div><div><h2>172</h2><small>For Monitoring</small></div><b>+3%</b></article>
+                    <article class="stat red"><div class="stat-icon">Ⅱ</div><div><h2>100</h2><small>Suspended</small></div><b>+1%</b></article>
+                </div>
+
+                <div class="dashboard-grid">
+                    <article class="panel">
+                        <h3>▥ Beneficiary Overview</h3>
+                        <div class="donut-area">
+                            <div class="donut"><div><b>3,248</b><small>Total Households</small></div></div>
+                            <div class="legend">
+                                <p>🟣 Compliant <small>91.7%</small></p>
+                                <p>🟡 For Monitoring <small>5.3%</small></p>
+                                <p>🔴 Suspended <small>3.1%</small></p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <h3>▦ Monitoring Trend</h3>
+                        <div class="chart">
+                            <div class="chart-line"></div>
+                            <div class="chart-labels"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <h3>◀ Recent Activities</h3>
+                        <div class="activity">🟢 <b>Profile updated for Santos Family</b><small>Nov 29, 2026 • 9:45 AM</small></div>
+                        <div class="activity">🔵 <b>Monitoring record added</b><small>Nov 28, 2026 • 3:20 PM</small></div>
+                        <div class="activity">🟠 <b>Household status changed to Suspended</b><small>Nov 28, 2026 • 1:15 PM</small></div>
+                        <div class="activity">🟣 <b>New beneficiary added: Dela Cruz Family</b><small>Nov 27, 2026 • 10:30 AM</small></div>
+                    </article>
+                </div>
+
+                <article class="panel table-panel">
+                    <div class="table-heading"><h3>♟ Beneficiary Records</h3><button class="outline" onclick="exportCSV()">⇩ Export Report</button></div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead><tr><th>Household No.</th><th>Beneficiary Name</th><th>Address</th><th>Status</th><th>Last Updated</th><th>Action</th></tr></thead>
+                            <tbody id="dashboardRows"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <!-- BENEFICIARIES -->
+            <section id="beneficiaries" class="page">
+                <div class="page-banner">
+                    <div><small>PANTAWID REGISTRY • REGION X • SET 8–11</small><h1>♟ Beneficiaries Management</h1><p>Directory of registered 4Ps grantee family heads, assigned case workers, and compliance ratings.</p></div>
+                    <button class="primary" onclick="openModal()">＋ Register New Beneficiary</button>
+                </div>
+
+                <div class="stats mini-stats">
+                    <article class="panel"><small>Total Active Grantees</small><h2>3,248</h2><small>Registered households</small></article>
+                    <article class="panel"><small>Avg. Compliance Rate</small><h2>98.4%</h2><small>FDS, Education & Health</small></article>
+                    <article class="panel"><small>High-Priority Interventions</small><h2>172</h2><small>Pending case visits</small></article>
+                    <article class="panel"><small>Payout Eligibility</small><h2>3,148</h2><small>Ready for monthly cycle</small></article>
+                </div>
+
+                <article class="panel table-panel">
+                    <div class="tabs">
+                        <button class="selected" data-filter="All">All Beneficiaries</button>
+                        <button data-filter="Compliant">Compliant</button>
+                        <button data-filter="For Monitoring">For Monitoring</button>
+                        <button data-filter="Suspended">Suspended</button>
+                    </div>
+                    <div class="filters">
+                        <input id="beneficiarySearch" placeholder="Search by Grantee Name, Household ID...">
+                        <select id="barangayFilter"><option value="">All Barangays</option><option>Tankulan</option><option>Alae</option><option>Damilag</option><option>Agusan Canyon</option></select>
+                        <button class="outline" id="resetFilters">Reset</button>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead><tr><th>Household ID</th><th>Grantee / Household Head</th><th>Barangay Address</th><th>Children in School</th><th>Assigned RHU / BHS</th><th>Compliance Status</th><th>Last Case Visit</th><th>Actions</th></tr></thead>
+                            <tbody id="beneficiaryRows"></tbody>
+                        </table>
+                    </div>
+                    <div class="pagination">Showing registered beneficiaries <span>Previous　<b>1</b>　2　3　...　Next</span></div>
+                </article>
+            </section>
+
+            <!-- HOUSEHOLDS -->
+            <section id="households" class="page">
+                <div class="page-banner">
+                    <div><small>HOUSEHOLD INFORMATION SYSTEM</small><h1>⌂ Household Profiles & Living Condition Records</h1><p>Roster of verified family units, housing classification, utility access, and financial social registry records across Manolo Fortich operations.</p></div>
+                    <button class="primary" onclick="openModal()">＋ New Household Survey</button>
+                </div>
+                <div class="household-layout">
+                    <div id="householdCards"></div>
+                    <aside>
+                        <article class="panel"><h3>Barangay Cluster Spread</h3><p>Tankulan <b>1,120</b></p><div class="progress"><i style="width:90%"></i></div><p>Alae <b>784</b></p><div class="progress"><i style="width:65%"></i></div><p>Damilag <b>642</b></p><div class="progress"><i style="width:52%"></i></div><p>Agusan Canyon <b>418</b></p><div class="progress"><i style="width:35%"></i></div></article>
+                        <article class="panel"><h3>Vulnerability Index</h3><h2>612</h2><small>High vulnerability households</small><hr><h2>2,140</h2><small>Low vulnerability households</small></article>
+                        <article class="panel"><h3>Recent Profile Updates</h3><p>New dependent enrolled</p><p>Shelter marked tagged</p><p>EMV Cash Card dispatched</p></article>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- MONITORING -->
+            <section id="monitoring" class="page">
+                <div class="page-banner">
+                    <div><small>OPERATIONS HUB • COMPLIANCE VERIFICATION SYSTEM</small><h1>◷ Conditional Cash Transfer Compliance & Monitoring</h1><p>Monthly CVS tracking for health checkups, 85% school attendance, and FDS family development sessions.</p></div>
+                    <button class="primary" onclick="showToast('Verification demo initiated.')">Batch Verify CVS (Period)</button>
+                </div>
+                <div class="stats mini-stats">
+                    <article class="panel"><small>Education Attendance</small><h2>96.8%</h2><small>7,359 of 7,840 learners</small></article>
+                    <article class="panel"><small>Health & Deworming</small><h2>94.5%</h2><small>3,050 validated checkups</small></article>
+                    <article class="panel"><small>FDS Monthly Sessions</small><h2>98.1%</h2><small>3,186 grantees attended</small></article>
+                    <article class="panel"><small>Flagged for Conference</small><h2 class="red-text">172</h2><small>Pending intervention</small></article>
+                </div>
+                <div class="dashboard-grid two">
+                    <article class="panel"><h3>Pillar Compliance Distribution & Thresholds</h3><p>Education Pillar (85% Attendance)</p><div class="progress"><i style="width:96%"></i></div><p>Health, Deworming & Prenatal</p><div class="progress"><i style="width:94%"></i></div><p>Family Development Sessions</p><div class="progress"><i style="width:98%"></i></div></article>
+                    <article class="panel"><h3>Institutional Validators</h3><p>DepEd LIS Attendance Importing <b>100%</b></p><div class="progress"><i style="width:100%"></i></div><p>Rural Health Units <b>92%</b></p><div class="progress"><i style="width:92%"></i></div><p>Municipal Link Community Logs <b>95%</b></p><div class="progress"><i style="width:95%"></i></div></article>
+                </div>
+                <article class="panel table-panel">
+                    <div class="table-heading"><h3>CVS Periodic Compliance Ledger</h3><button class="outline" onclick="exportCSV()">Export Ledger</button></div>
+                    <div class="table-scroll"><table><thead><tr><th>Household ID</th><th>Beneficiary</th><th>Barangay</th><th>Compliance Pillar</th><th>Status</th><th>Last Visit</th></tr></thead><tbody id="monitorRows"></tbody></table></div>
+                </article>
+            </section>
+
+            <!-- REPORTS -->
+            <section id="reports" class="page">
+                <div class="page-banner">
+                    <div><small>DSWD REGION X • BUKIDNON PROVINCIAL FIELD OFFICE / REPORTS & AUDITS</small><h1>▤ Reports & Payout Analytics</h1><p>Official DSWD Pantawid Pamilya program reporting, LandBank cash grant disbursement summaries, and COA audit compliance packages for municipal links.</p></div>
+                    <button class="primary" onclick="exportCSV()">⇩ Export Official CSV</button>
+                </div>
+                <div class="stats mini-stats">
+                    <article class="panel"><small>Total Grant Allocation</small><h2>₱14,845,000</h2><small>Period 6 grant allocation</small></article>
+                    <article class="panel"><small>Payout Release Success</small><h2>3,218 / 3,248</h2><small>Directly credited to accounts</small></article>
+                    <article class="panel"><small>Unclaimed / Held Subsidies</small><h2 class="red-text">₱135,000</h2><small>100 suspended households</small></article>
+                    <article class="panel"><small>Pugay-Tagumpay Exit Ready</small><h2>86 Households</h2><small>Eligible for self-sufficiency graduation</small></article>
+                </div>
+                <div class="dashboard-grid two">
+                    <article class="panel"><h3>▥ Payout Disbursement & Cash Flow</h3><div class="bars"><i style="height:65%"></i><i style="height:70%"></i><i style="height:75%"></i><i style="height:83%"></i><i style="height:90%"></i><i style="height:96%"></i></div><div class="chart-labels"><span>P1</span><span>P2</span><span>P3</span><span>P4</span><span>P5</span><span>P6</span></div></article>
+                    <article class="panel"><h3>CVS Conditionalities</h3><p>Education <b>94.8%</b></p><div class="progress"><i style="width:94.8%"></i></div><p>Health & Deworming <b>92.2%</b></p><div class="progress"><i style="width:92.2%"></i></div><p>Family Development Sessions <b>96.4%</b></p><div class="progress"><i style="width:96.4%"></i></div></article>
+                </div>
+                <article class="panel"><h3>Compliance and Payout Breakdown by Barangay</h3><div class="info-grid"><article class="panel"><b>Tankulan</b><h2>96.8%</h2><small>1,120 households</small></article><article class="panel"><b>Alae</b><h2>94.2%</h2><small>784 households</small></article><article class="panel"><b>Damilag</b><h2>95.1%</h2><small>642 households</small></article></div></article>
+            </section>
+        </div>
+    </main>
+</div>
+
+<!-- REGISTRATION MODAL -->
+<div id="modal" class="modal-bg">
+    <div class="modal">
+        <div class="modal-header">
+            <div><small>BENEFICIARY RECORDS</small><h2>Register New 4Ps Beneficiary Household</h2><p>Municipal Link Intake Form • Manolo Fortich, Bukidnon</p></div>
+            <button onclick="closeModal()">×</button>
+        </div>
+
+        <form id="registerForm">
+            <h4>1. HOUSEHOLD & GRANTEE IDENTIFICATION</h4>
+            <div class="form-grid">
+                <label>Household No.<input id="newId" readonly></label>
+                <label>Grantee Full Name<input id="newName" placeholder="Last Name, First Name, Middle Name" required></label>
+                <label>PSN / National ID<input placeholder="XXX-XXXX-XXXX-XXXX"></label>
+                <label>Date of Birth<input type="date"></label>
+                <label>Mobile Number<input placeholder="09XX-XXX-XXXX"></label>
+            </div>
+
+            <h4>2. ADDRESS & JURISDICTION</h4>
+            <div class="form-grid">
+                <label>Purok / Sitio<input id="newPurok" placeholder="e.g. Purok 4, Upper" required></label>
+                <label>Barangay<select id="newBarangay"><option>Tankulan</option><option>Alae</option><option>Damilag</option><option>Agusan Canyon</option></select></label>
+                <label>Municipality<input value="Manolo Fortich" readonly></label>
+                <label>Province<input value="Bukidnon" readonly></label>
+            </div>
+
+            <h4>3. PROGRAM & COMPLIANCE SETUP</h4>
+            <div class="form-grid">
+                <label>Program Set<select><option>Set II - Regular CCT</option><option>Set 10</option><option>Set 11</option></select></label>
+                <label>Initial Status<select id="newStatus"><option>Compliant</option><option>For Monitoring</option><option>Suspended</option></select></label>
+                <label>LandBank EMV Cash Card<select><option>Pending Issuance</option><option>Active</option><option>Issued</option></select></label>
+            </div>
+
+            <h4>4. ELIGIBLE DEPENDENTS</h4>
+            <div id="dependents"><div class="dependent"><input placeholder="Dependent full name"><select><option>Elementary</option><option>Junior High School</option><option>Senior High School</option><option>Daycare</option></select></div></div>
+            <button type="button" class="outline" onclick="addDependent()">＋ Add Dependent</button>
+
+            <div class="modal-actions">
+                <button type="button" class="outline" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="primary">Register Beneficiary</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
