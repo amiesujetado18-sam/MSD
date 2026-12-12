@@ -1263,3 +1263,16 @@ td b {
         flex-wrap: wrap;
     }
 }
+.program-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.program-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
