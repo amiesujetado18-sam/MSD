@@ -22,7 +22,7 @@ let beneficiaries = [
     },
     {
         id: "4Ps-001235",
-        name: "Jacko Luisa Santos",
+        name: "Luisa Santos",
         family: "Santos Family",
         barangay: "Tankulan",
         purok: "Purok 2",
